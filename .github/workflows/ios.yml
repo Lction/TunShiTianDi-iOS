@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 60
     env:
       GODOT_VERSION: "4.8-stable"
