@@ -43,6 +43,14 @@ jobs:
             "templates/ios.zip" "templates/version.txt" -d "$templates"
           "$godot" --version
 
+      - name: 选择镜像内最新 Xcode
+        run: |
+          set -euo pipefail
+          # macos-15-intel 的默认 Xcode 较旧，Godot 4.8 iOS 模板需要更新的 SDK。
+          xcode="$(ls -d /Applications/Xcode*.app | sort | tail -n 1)"
+          echo "DEVELOPER_DIR=${xcode}/Contents/Developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="${xcode}/Contents/Developer" xcodebuild -version
+
       - name: 构建未签名 IPA
         run: ./tools/export_ios_unsigned.sh
 
